@@ -133,9 +133,6 @@ export default function TimelinePage() {
         </div>
       </motion.div>
 
-      <div className="pt-10 text-center">
-        <p className="text-xs uppercase tracking-[0.3em] text-primary/30 font-bold">Dec 2024 - Dec 2025 • Our First Year of Love</p>
-      </div>
 
       <PageNavigation prevHref="/" prevLabel="Back to Home" nextHref="/why" nextLabel="Why I Love You" />
     </motion.section>

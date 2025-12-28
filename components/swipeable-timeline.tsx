@@ -6,7 +6,6 @@ import { useState, useEffect } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { SpotifyEmbed } from "@/components/spotify-embed"
 import { useMobile } from "@/hooks/use-mobile"
-import { TimelineQuiz } from "@/components/timeline-quiz"
 
 interface TimelineMonth {
   name: string
@@ -23,9 +22,6 @@ interface SwipeableTimelineProps {
 export function SwipeableTimeline({ months }: SwipeableTimelineProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [direction, setDirection] = useState(0)
-  const [showQuiz, setShowQuiz] = useState(false)
-  const [viewedMonths, setViewedMonths] = useState<Set<number>>(new Set())
-  const [lastViewedIndex, setLastViewedIndex] = useState<number | null>(null)
   const isMobile = useMobile()
 
   const slideVariants = {
@@ -59,39 +55,11 @@ export function SwipeableTimeline({ months }: SwipeableTimelineProps) {
   const paginate = (newDirection: number) => {
     setDirection(newDirection)
     if (newDirection === 1) {
-      const nextIndex = (currentIndex + 1) % months.length
-      setCurrentIndex(nextIndex)
-      handleMonthView(nextIndex)
+      setCurrentIndex((prev) => (prev + 1) % months.length)
     } else {
-      const prevIndex = (currentIndex - 1 + months.length) % months.length
-      setCurrentIndex(prevIndex)
-      handleMonthView(prevIndex)
+      setCurrentIndex((prev) => (prev - 1 + months.length) % months.length)
     }
   }
-
-  const handleMonthView = (index: number) => {
-    // Mark this month as viewed
-    if (!viewedMonths.has(index)) {
-      setViewedMonths(new Set([...viewedMonths, index]))
-      setLastViewedIndex(index)
-      
-      // Show quiz after a short delay (2 seconds) to let them read
-      setTimeout(() => {
-        setShowQuiz(true)
-      }, 2000)
-    }
-  }
-
-  // Track initial view
-  useEffect(() => {
-    if (currentIndex === 0 && viewedMonths.size === 0) {
-      setViewedMonths(new Set([0]))
-      setLastViewedIndex(0)
-      setTimeout(() => {
-        setShowQuiz(true)
-      }, 2000)
-    }
-  }, [])
 
   const goToNext = () => paginate(1)
   const goToPrev = () => paginate(-1)
@@ -201,7 +169,6 @@ export function SwipeableTimeline({ months }: SwipeableTimelineProps) {
                 const newDirection = index > currentIndex ? 1 : -1
                 setCurrentIndex(index)
                 setDirection(newDirection)
-                handleMonthView(index)
               }}
               className={`h-2 rounded-full transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                 index === currentIndex
@@ -230,13 +197,6 @@ export function SwipeableTimeline({ months }: SwipeableTimelineProps) {
           Swipe left/right to navigate
         </motion.div>
       )}
-
-      {/* Quiz Popup */}
-      <TimelineQuiz
-        isOpen={showQuiz}
-        onClose={() => setShowQuiz(false)}
-        monthName={lastViewedIndex !== null ? months[lastViewedIndex]?.name || "" : ""}
-      />
     </div>
   )
 }
