@@ -51,7 +51,9 @@ I love you.
 Not because I want to possess you, prove something, or win anything…
 but because life simply feels gentler, safer, and more beautiful when you're in it.
 
-Whatever happens from here, this part remains true.`
+Whatever happens from here, this part remains true.
+
+In the end, I've stopped running from what my heart has been saying all along. I loved you. I love you. And I will love you, no matter how time moves or where life takes us. So here I am, simply and honestly asking: if there is even a little space in your heart for me… will you be mine?`
 
   return (
     <motion.section
